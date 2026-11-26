@@ -1,8 +1,5 @@
 const port = process.env.PORT || process.env.SERVER_PORT || 3000;
-const FILE_PATH = process.env.FILE_PATH || '/tmp';
 const http = require('http');
-const fs = require('fs');
-const path = require('path');
 const { spawn } = require('child_process');
 const openhttp = process.env.OPENHTTP || '1';
 const DEBUG = (process.env.DEBUG || 'false') === 'true';
@@ -49,27 +46,8 @@ info("Starting Server...");
 if (openhttp === '1') {
     const server = http.createServer((req, res) => {
         if (req.url === '/') {
-            const indexPath = path.join(__dirname, 'index.html');
-            fs.readFile(indexPath, 'utf8', (error, data) => {
-                if (error) {
-                    res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
-                    res.end('hello world');
-                } else {
-                    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-                    res.end(data);
-                }
-            });
-        } else if (req.url === '/sub') {
-            const subFilePath = path.join(FILE_PATH, 'log.txt');
-            fs.readFile(subFilePath, 'utf8', (error, data) => {
-                if (error) {
-                    res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
-                    res.end('Error reading file');
-                } else {
-                    res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
-                    res.end(data);
-                }
-            });
+            res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
+            res.end(data);
         } else {
             res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
             res.end('Not found');
